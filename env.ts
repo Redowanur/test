@@ -1,0 +1,1 @@
+export const mongoConnectionString = process.env.MONGODB_CONNECTION_STRING;
