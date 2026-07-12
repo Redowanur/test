@@ -42,9 +42,21 @@ app.post('/api/v1/user', async (req, res) => {
 		res.send('User created successfully');
 	} catch (e) {
 		console.error(e);
-		res.status(400).send(`${e.message}`);
+		res.status(400).send(e.message);
 	}
 
+})
+
+// Delete a user
+app.delete('/api/v1/user', async (req, res) => {
+	try {
+		// await User.findByIdAndDelete(req.body.id);
+		await User.findOneAndDelete(req.body);
+		res.send('User deleted successfully');
+	} catch (e) {
+		console.error(e);
+		res.status(400).send(e.message);
+	}
 })
 
 app.use((req, res) => {
