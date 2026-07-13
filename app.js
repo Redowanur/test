@@ -50,9 +50,20 @@ app.post('/api/v1/user', async (req, res) => {
 // Delete a user
 app.delete('/api/v1/user', async (req, res) => {
 	try {
-		// await User.findByIdAndDelete(req.body.id);
-		await User.findOneAndDelete(req.body);
+		await User.findByIdAndDelete(req.body.id);
+		// await User.findOneAndDelete(req.body);
 		res.send('User deleted successfully');
+	} catch (e) {
+		console.error(e);
+		res.status(400).send(e.message);
+	}
+})
+
+// Update a user
+app.put('/api/v1/user', async (req, res) => {
+	try {
+		await User.findByIdAndUpdate(req.body.id, req.body);
+		res.send('User updated successfully');
 	} catch (e) {
 		console.error(e);
 		res.status(400).send(e.message);
